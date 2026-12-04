@@ -33,5 +33,15 @@ document.querySelectorAll('#qt-mobile-menu a,.qt-closesidenav').forEach(el=>el.a
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('recovery-open')){setMenu(false);toggle.focus();}});
 function navState(){document.body.classList.toggle('skrollable-after',scrollY>100);document.body.classList.toggle('skrollable-between',scrollY<=100);}addEventListener('scroll',navState,{passive:true});navState();
 const form=document.querySelector('#contact-form');
-form.addEventListener('submit',e=>{e.preventDefault();if(!form.reportValidity())return;const d=new FormData(form);const subject=String(d.get('your-subject')||'SageCrow The Flock inquiry').replace(/[\r\n]/g,' ');const body='Name: '+d.get('your-name')+'\nEmail: '+d.get('your-email')+'\n\n'+d.get('your-message');const url='mailto:sagecrowtheflock@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);const status=document.querySelector('#contact-status');status.replaceChildren();const a=document.createElement('a');a.href=url;a.textContent='Open your prepared email';status.append(a,document.createTextNode(' — review it in your email app and press Send.'));location.href=url;});
+form.addEventListener('submit',async e=>{
+ e.preventDefault();if(!form.reportValidity())return;
+ const d=new FormData(form),status=document.querySelector('#contact-status'),button=form.querySelector('[type="submit"]');
+ button.disabled=true;status.textContent='Sending your message…';
+ try{
+  const response=await fetch('https://sagecrow-contact.mkmos.xyz/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:d.get('your-name'),email:d.get('your-email'),subject:d.get('your-subject'),message:d.get('your-message'),website:d.get('website')}),signal:AbortSignal.timeout(20000)});
+  const result=await response.json();if(!response.ok||result.ok!==true)throw new Error(result.error||'Your message could not be sent. Please try again.');
+  status.textContent='Your message has been sent. Thank you for getting in touch.';form.reset();
+ }catch(error){status.textContent=error.name==='TimeoutError'?'Sending timed out. Your message is still here. Please retry or email sagecrowtheflock@gmail.com.':(error.message==='Failed to fetch'?'Could not connect. Your message is still here. Please retry or email sagecrowtheflock@gmail.com.':error.message);}
+ finally{button.disabled=false;}
+});
 if(location.hash.startsWith('#artist-'))showArtist(location.hash.slice(8));
