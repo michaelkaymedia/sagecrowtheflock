@@ -1,76 +1,953 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SageCrow — The Flock</title>
-<style>
-  :root { --ink:#0e0e10; --paper:#11100f; --panel:#1b1a18; --accent:#c9a227; --text:#ece7dd; --muted:#9a948a; --line:#2a2825; }
-  * { box-sizing:border-box; margin:0; padding:0; }
-  body { font:16px/1.6 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif; color:var(--text); background:var(--paper); }
-  header { padding:80px 24px 48px; text-align:center; border-bottom:1px solid var(--line); }
-  header h1 { font-size:3rem; letter-spacing:.04em; color:var(--accent); }
-  header p { color:var(--muted); margin-top:12px; }
-  nav { display:flex; gap:26px; justify-content:center; padding:18px; border-bottom:1px solid var(--line); position:sticky; top:0; background:var(--paper); }
-  nav a { color:var(--text); text-decoration:none; font-weight:600; font-size:.95rem; }
-  nav a:hover { color:var(--accent); }
-  main { max-width:1040px; margin:0 auto; padding:48px 24px 80px; }
-  section { margin-bottom:64px; }
-  h2 { font-size:1.5rem; margin-bottom:22px; padding-bottom:8px; border-bottom:2px solid var(--accent); display:inline-block; }
-  .doc { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:28px; }
-  .doc .frame { aspect-ratio:16/9; background:#000; border-radius:8px; display:flex; align-items:center; justify-content:center; color:var(--muted); margin-bottom:16px; }
-  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:26px; }
-  .card { border:1px solid var(--line); border-radius:10px; overflow:hidden; background:var(--panel); display:flex; flex-direction:column; }
-  .art { aspect-ratio:1; background:#262320; display:flex; align-items:center; justify-content:center; color:var(--muted); font-size:.85rem; text-align:center; padding:12px; }
-  .card .body { padding:14px 16px 18px; display:flex; flex-direction:column; gap:6px; flex:1; }
-  .card .title { font-weight:600; }
-  .card .price { color:var(--accent); font-weight:700; }
-  .buy { margin-top:auto; padding:9px 0; text-align:center; background:var(--accent); color:#1b1a18; text-decoration:none; border-radius:6px; font-weight:700; font-size:.9rem; }
-  .placeholder { color:var(--muted); font-style:italic; border:1px dashed var(--line); padding:18px; border-radius:8px; }
-  footer { text-align:center; padding:36px 24px; border-top:1px solid var(--line); color:var(--muted); font-size:.85rem; }
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>SageCrow The Flock — Music & Artists</title><link rel='stylesheet' id='owl-carousel-css' href="assets/7fc186ff4db2-owl.carousel.min.css" media='all' />
+<link rel='stylesheet' id='kentha-elementor-css' href="assets/a42448b21d3f-extend.css" media='all' />
+<style id='wp-emoji-styles-inline-css'>
+
+	img.wp-smiley, img.emoji {
+		display: inline !important;
+		border: none !important;
+		box-shadow: none !important;
+		height: 1em !important;
+		width: 1em !important;
+		margin: 0 0.07em !important;
+		vertical-align: -0.1em !important;
+		background: none !important;
+		padding: 0 !important;
+	}
 </style>
-</head>
-<body>
-<header>
-  <h1>SAGECROW</h1>
-  <p>The Flock — documentary, music, and merch.</p>
-</header>
-<nav>
-  <a href="#documentary">Documentary</a>
-  <a href="#cds">CDs</a>
-  <a href="#merch">Merch</a>
-</nav>
-<main>
-  <section id="documentary">
-    <h2>The Documentary</h2>
-    <div class="doc">
-      <div class="frame">trailer / film embeds here</div>
-      <p class="placeholder" style="border:none;padding:0;">SageCrow documentary — streaming or purchase. Awaiting final film file + cut.</p>
-    </div>
-  </section>
+<style id='classic-theme-styles-inline-css'>
+/*! This file is auto-generated */
+.wp-block-button__link{color:#fff;background-color:#32373c;border-radius:9999px;box-shadow:none;text-decoration:none;padding:calc(.667em + 2px) calc(1.333em + 2px);font-size:1.125em}.wp-block-file__button{background:#32373c;color:#fff;text-decoration:none}
+</style>
+<style id='global-styles-inline-css'>
+body{--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: #abb8c3;--wp--preset--color--white: #ffffff;--wp--preset--color--pale-pink: #f78da7;--wp--preset--color--vivid-red: #cf2e2e;--wp--preset--color--luminous-vivid-orange: #ff6900;--wp--preset--color--luminous-vivid-amber: #fcb900;--wp--preset--color--light-green-cyan: #7bdcb5;--wp--preset--color--vivid-green-cyan: #00d084;--wp--preset--color--pale-cyan-blue: #8ed1fc;--wp--preset--color--vivid-cyan-blue: #0693e3;--wp--preset--color--vivid-purple: #9b51e0;--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgba(6,147,227,1) 0%,rgb(155,81,224) 100%);--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgba(252,185,0,1) 0%,rgba(255,105,0,1) 100%);--wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgba(255,105,0,1) 0%,rgb(207,46,46) 100%);--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);--wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186) 40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);--wp--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);--wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62) 100%);--wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112) 0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);--wp--preset--gradient--pale-ocean: linear-gradient(135deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%);--wp--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202,248,128) 0%,rgb(113,206,126) 100%);--wp--preset--gradient--midnight: linear-gradient(135deg,rgb(2,3,129) 0%,rgb(40,116,252) 100%);--wp--preset--font-size--small: 13px;--wp--preset--font-size--medium: 20px;--wp--preset--font-size--large: 36px;--wp--preset--font-size--x-large: 42px;--wp--preset--spacing--20: 0.44rem;--wp--preset--spacing--30: 0.67rem;--wp--preset--spacing--40: 1rem;--wp--preset--spacing--50: 1.5rem;--wp--preset--spacing--60: 2.25rem;--wp--preset--spacing--70: 3.38rem;--wp--preset--spacing--80: 5.06rem;--wp--preset--shadow--natural: 6px 6px 9px rgba(0, 0, 0, 0.2);--wp--preset--shadow--deep: 12px 12px 50px rgba(0, 0, 0, 0.4);--wp--preset--shadow--sharp: 6px 6px 0px rgba(0, 0, 0, 0.2);--wp--preset--shadow--outlined: 6px 6px 0px -3px rgba(255, 255, 255, 1), 6px 6px rgba(0, 0, 0, 1);--wp--preset--shadow--crisp: 6px 6px 0px rgba(0, 0, 0, 1);}:where(.is-layout-flex){gap: 0.5em;}:where(.is-layout-grid){gap: 0.5em;}body .is-layout-flow > .alignleft{float: left;margin-inline-start: 0;margin-inline-end: 2em;}body .is-layout-flow > .alignright{float: right;margin-inline-start: 2em;margin-inline-end: 0;}body .is-layout-flow > .aligncenter{margin-left: auto !important;margin-right: auto !important;}body .is-layout-constrained > .alignleft{float: left;margin-inline-start: 0;margin-inline-end: 2em;}body .is-layout-constrained > .alignright{float: right;margin-inline-start: 2em;margin-inline-end: 0;}body .is-layout-constrained > .aligncenter{margin-left: auto !important;margin-right: auto !important;}body .is-layout-constrained > :where(:not(.alignleft):not(.alignright):not(.alignfull)){max-width: var(--wp--style--global--content-size);margin-left: auto !important;margin-right: auto !important;}body .is-layout-constrained > .alignwide{max-width: var(--wp--style--global--wide-size);}body .is-layout-flex{display: flex;}body .is-layout-flex{flex-wrap: wrap;align-items: center;}body .is-layout-flex > *{margin: 0;}body .is-layout-grid{display: grid;}body .is-layout-grid > *{margin: 0;}:where(.wp-block-columns.is-layout-flex){gap: 2em;}:where(.wp-block-columns.is-layout-grid){gap: 2em;}:where(.wp-block-post-template.is-layout-flex){gap: 1.25em;}:where(.wp-block-post-template.is-layout-grid){gap: 1.25em;}.has-black-color{color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-color{color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-color{color: var(--wp--preset--color--white) !important;}.has-pale-pink-color{color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-color{color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-color{color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-color{color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-color{color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-color{color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-color{color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-color{color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-color{color: var(--wp--preset--color--vivid-purple) !important;}.has-black-background-color{background-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-background-color{background-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-background-color{background-color: var(--wp--preset--color--white) !important;}.has-pale-pink-background-color{background-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-background-color{background-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-background-color{background-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-background-color{background-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-background-color{background-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-background-color{background-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-background-color{background-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-background-color{background-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-background-color{background-color: var(--wp--preset--color--vivid-purple) !important;}.has-black-border-color{border-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-border-color{border-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-border-color{border-color: var(--wp--preset--color--white) !important;}.has-pale-pink-border-color{border-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-border-color{border-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-border-color{border-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-border-color{border-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-border-color{border-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-border-color{border-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-border-color{border-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-border-color{border-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-border-color{border-color: var(--wp--preset--color--vivid-purple) !important;}.has-vivid-cyan-blue-to-vivid-purple-gradient-background{background: var(--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple) !important;}.has-light-green-cyan-to-vivid-green-cyan-gradient-background{background: var(--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan) !important;}.has-luminous-vivid-amber-to-luminous-vivid-orange-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange) !important;}.has-luminous-vivid-orange-to-vivid-red-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-orange-to-vivid-red) !important;}.has-very-light-gray-to-cyan-bluish-gray-gradient-background{background: var(--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray) !important;}.has-cool-to-warm-spectrum-gradient-background{background: var(--wp--preset--gradient--cool-to-warm-spectrum) !important;}.has-blush-light-purple-gradient-background{background: var(--wp--preset--gradient--blush-light-purple) !important;}.has-blush-bordeaux-gradient-background{background: var(--wp--preset--gradient--blush-bordeaux) !important;}.has-luminous-dusk-gradient-background{background: var(--wp--preset--gradient--luminous-dusk) !important;}.has-pale-ocean-gradient-background{background: var(--wp--preset--gradient--pale-ocean) !important;}.has-electric-grass-gradient-background{background: var(--wp--preset--gradient--electric-grass) !important;}.has-midnight-gradient-background{background: var(--wp--preset--gradient--midnight) !important;}.has-small-font-size{font-size: var(--wp--preset--font-size--small) !important;}.has-medium-font-size{font-size: var(--wp--preset--font-size--medium) !important;}.has-large-font-size{font-size: var(--wp--preset--font-size--large) !important;}.has-x-large-font-size{font-size: var(--wp--preset--font-size--x-large) !important;}
+.wp-block-navigation a:where(:not(.wp-element-button)){color: inherit;}
+:where(.wp-block-post-template.is-layout-flex){gap: 1.25em;}:where(.wp-block-post-template.is-layout-grid){gap: 1.25em;}
+:where(.wp-block-columns.is-layout-flex){gap: 2em;}:where(.wp-block-columns.is-layout-grid){gap: 2em;}
+.wp-block-pullquote{font-size: 1.5em;line-height: 1.6;}
+</style>
+<link rel='stylesheet' id='elementor-icons-css' href="assets/77a41e9289ff-elementor-icons.min.css" media='all' />
+<link rel='stylesheet' id='elementor-frontend-css' href="assets/895150499750-frontend.min.css" media='all' />
+<link rel='stylesheet' id='swiper-css' href="assets/a9fd7f33c4a9-swiper.min.css" media='all' />
+<link rel='stylesheet' id='elementor-post-11-css' href="assets/59775fc5c2a6-post-11.css" media='all' />
+<link rel='stylesheet' id='elementor-global-css' href="assets/fd1881a95691-global.css" media='all' />
+<link rel='stylesheet' id='elementor-post-747-css' href="assets/d7ae06703b03-post-747.css" media='all' />
+<link rel='stylesheet' id='font-awesome-css' href="assets/4932e6440c34-font-awesome.min.css" media='all' />
+<style id='woocommerce-inline-inline-css'>
+.woocommerce form .form-row .required { visibility: visible; }
+</style>
+<link rel='stylesheet' id='qt-socicon-css' href="assets/79c2dd4218a0-qt-socicon.css" media='all' />
+<link rel='stylesheet' id='material-icons-css' href="assets/f04eff4c8431-material-icons.css" media='all' />
+<link rel='stylesheet' id='qt-player-icons-css' href="assets/b64c3f606572-style.css" media='all' />
+<link rel='stylesheet' id='kentha-qt-main-min-css' href="assets/9b4625080e94-qt-main-min.css" media='all' />
+<link rel='stylesheet' id='kentha-qt-desktop-min-css' href="assets/1a2556977138-qt-desktop-min.css" media='only screen and (min-width: 1201px)' />
+<style>.woocommerce-product-gallery{ opacity: 1 !important; }</style>
+<style id="kirki-inline-styles">body, html, .qt-side-nav.qt-menu-offc ul{font-family:Open Sans;font-weight:400;}p strong, li strong, table strong{font-family:Open Sans;font-weight:700;}h1, h2, h3, h4, h5, h6, .qt-txtfx{font-family:Montserrat;font-weight:700;letter-spacing:-0.03em;text-transform:uppercase;}.qt-logo-link{font-family:Montserrat;font-weight:700;letter-spacing:-0.03em;text-transform:uppercase;}.woocommerce #respond input#submit, .woocommerce a.button, .woocommerce button.button, .woocommerce input.button, .qt-desktopmenu, .qt-side-nav, .qt-menu-footer, .qt-capfont, .qt-details, .qt-capfont-thin, .qt-btn, a.qt-btn,.qt-capfont strong, .qt-item-metas, button, input[type="button"], .button{font-family:Montserrat;font-weight:400;letter-spacing:0.03em;text-transform:uppercase;}#qtmusicplayer .qt-mplayer__controllayer{background-color:rgba(0,0,0,0.58);}#qtmusicplayer #qtmusicplayerPlay.qt-mplayer__play.qt-btn-secondary{background-color:#7c03f6;}#qtmusicplayer #qtmusicplayerPlay.qt-mplayer__play.qt-btn-secondary:hover{background-color:#e70380;color:#03dbe7;}#qtmusicplayer .qt-mplayer__prev:hover:hover, #qtmusicplayer .qt-mplayer__next:hover:hover, .qt-mplayer__cart:hover, .qt-mplayer__playlistbtn:hover{background-color:#8224e3;color:#03dbe7;}#qtmusicplayer .qt-mplayer__volfill{background-color:#111111;}#qtmusicplayer .qt-mplayer__volume{background-color:#494949;}#qtmusicplayer #qtMplayerBuffer{background-color:rgba(57,57,116,0.44);}#qtmusicplayer #qtMplayerTadv{background-color:rgba(150,52,248,0.21);}/* cyrillic-ext */
 
-  <section id="cds">
-    <h2>CDs</h2>
-    <div class="grid">
-      <!-- PRODUCT SLOTS: populated once Final Chapter masters + art are pulled from PRODUCTION -->
-      <div class="card">
-        <div class="art">cover art<br>(pending master art)</div>
-        <div class="body">
-          <div class="title">SageCrow — Final Chapter</div>
-          <div class="price">price TBD</div>
-          <a class="buy" href="#">Buy</a>
-        </div>
-      </div>
-    </div>
-  </section>
+/* cyrillic */
 
-  <section id="merch">
-    <h2>Merch</h2>
-    <p class="placeholder">SageCrow merch — apparel, prints, limited runs. Awaiting product list.</p>
-  </section>
-</main>
-<footer>
-  &copy; SageCrow. sagecrowtheflock.com
-</footer>
-</body>
-</html>
+/* greek-ext */
+
+/* greek */
+
+/* hebrew */
+
+/* math */
+
+/* symbols */
+
+/* vietnamese */
+
+/* latin-ext */
+
+/* latin */
+@font-face {
+  font-family: 'Open Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-stretch: normal;
+  font-display: swap;
+  src: url(assets/56102c9053cd-memSYaGs126MiZpBA-UvWbX2vVnXBbObj2OVZyOOSr4dVJWUgsjZ0B4gaVQUwaEQXjM.woff) format('woff');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+
+/* cyrillic */
+
+/* greek-ext */
+
+/* greek */
+
+/* hebrew */
+
+/* math */
+
+/* symbols */
+
+/* vietnamese */
+
+/* latin-ext */
+
+/* latin */
+@font-face {
+  font-family: 'Open Sans';
+  font-style: normal;
+  font-weight: 700;
+  font-stretch: normal;
+  font-display: swap;
+  src: url(assets/6fbbfe20e70a-memSYaGs126MiZpBA-UvWbX2vVnXBbObj2OVZyOOSr4dVJWUgsg-1x4gaVQUwaEQXjM.woff) format('woff');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}/* cyrillic-ext */
+
+/* cyrillic */
+
+/* vietnamese */
+
+/* latin-ext */
+
+/* latin */
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(assets/886b89588740-JTUHjIg1_i6t8kCHKm4532VJOt5-QNFgpCuM73w5aXx-p7K4GLs.woff) format('woff');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}</style>
+<style>
+	 body, html,.qt-nclinks a,.qt-btn.qt-btn-ghost,.qt-paper h1,.qt-paper h2,.qt-paper h3,.qt-paper h4,.qt-paper h5,.qt-paper h6,.qt-paper{color: rgba(255,255,255,0.87);}.qt-slickslider-outercontainer .slick-dots li button{background: rgba(255,255,255,0.87);} a{color: #11cdd4;} a:hover{color: #03e9f1;} h1, h2, h3, h4, h5, h6{color: rgba(255,255,255,1);}.dropdown-content li > a,.dropdown-content li > span,.qt-part-archive-item.qt-open .qt-headings .qt-tags a,.qt-link-sec,.qt-caption-small::after,.qt-content-aside a:not(.qt-btn), nav .qt-menu-secondary li a:hover,.qt-menu-secondary li.qt-soc-count a{color: #ff0d51;}.qt-content-secondary,.qt-content-accent,.qt-btn-secondary,.qt-btn-primary,.qt-content-aside .qt-btn-primary ,.qt-content-aside .qt-btn-secondary,.qt-content-aside .tagcloud a,.qt-content-aside a.qt-btn-primary:hover,.qt-content-aside a.qt-btn-secondary:hover, input[type="submit"],.qt-part-archive-item.qt-open .qt-capseparator{color: #fff;}.qt-content-primary,.qt-content-primary-dark,.qt-content-primary-light,.qt-content-primary-dark a,.tabs .tab a,.qt-mobilemenu a.qt-openthis,.qt-mobilemenu .qt-logo-text h2, li.qt-social-linkicon a i, [class*=qt-content-primary] h1, [class*=qt-content-primary] h2, [class*=qt-content-primary] h3, [class*=qt-content-primary] h4, [class*=qt-content-primary] h5, [class*=qt-content-primary] h6{color: #fff;}.qt-part-archive-item.qt-open .qt-iteminner .qt-header .qt-capseparator{border-color: #fff; background: #fff;} body.skrollable-between nav.qt-menubar ul.qt-desktopmenu > li > a, body.skrollable-between nav.qt-menubar .qt-menu-secondary li a, body.skrollable-between .qt-breadcrumb,.qt-breadcrumb a{color: #fff !important;}.qt-desktopmenu-notscr .qt-morphbtn i span{border-color: #fff !important;}.tabs .tab a:hover{color: #c60038;}.qt-content-secondary{color: #fff;} body, html,.qt-main{ background-color: #0a0a0a;}.qt-paper{background-color: #1c2020;}.qt-content-primary-light{background-color: #4e5054;}.qt-content-primary{ background-color: #232428;}.qt-content-primary-dark,.is_ipad .qt-parentcontainer .qt-menubar{background-color: #0c0c0c;}.qt-content-accent,.qt-menubar ul.qt-desktopmenu li li::after, input[type="submit"], #qtBody.woocommerce .widget_price_filter .ui-slider .ui-slider-handle , #qtBody.woocommerce .widget_price_filter .ui-slider-horizontal .ui-slider-range{background-color: #11cdd4;}.qt-content-secondary,.qt-material-slider .indicator-item.active,.tabs .indicator,.qt-mobilemenu ul.qt-side-nav li.menu-item-has-children a.qt-openthis,.qt-capseparator{background-color: #ff0d51;}.qt-tags a,.tagcloud a{background-color: #ff0d51;}.qt-part-archive-item.qt-open .qt-headings,.qt-btn-secondary,.qt-sectiontitle::after, h2.widgettitle::after{background-color: #ff0d51;}.qt-btn-primary ,.qt-menubar ul.qt-desktopmenu > li.qt-menuitem > a::after,.qt-widgets .qt-widget-title::after, input[type="submit"]{background-color:#11cdd4;} input:not([type]):focus:not([readonly]), input[type=text]:focus:not([readonly]), input[type=password]:focus:not([readonly]), input[type=email]:focus:not([readonly]), input[type=url]:focus:not([readonly]), input[type=time]:focus:not([readonly]), input[type=date]:focus:not([readonly]), input[type=datetime]:focus:not([readonly]), input[type=datetime-local]:focus:not([readonly]), input[type=tel]:focus:not([readonly]), input[type=number]:focus:not([readonly]), input[type=search]:focus:not([readonly]), textarea.materialize-textarea:focus:not([readonly]){border-color:#11cdd4;} ul.qt-side-nav.qt-menu-offc>li>a:not(.qt-openthis)::after,.qt-slickslider-outercontainer__center .qt-carouselcontrols i.qt-arr,.qt-btn.qt-btn-ghost,.qt-capseparator{border-color:#ff0d51;} input:not([type]):focus:not([readonly])+label, input[type=text]:focus:not([readonly])+label, input[type=password]:focus:not([readonly])+label, input[type=email]:focus:not([readonly])+label, input[type=url]:focus:not([readonly])+label, input[type=time]:focus:not([readonly])+label, input[type=date]:focus:not([readonly])+label, input[type=datetime]:focus:not([readonly])+label, input[type=datetime-local]:focus:not([readonly])+label, input[type=tel]:focus:not([readonly])+label, input[type=number]:focus:not([readonly])+label, input[type=search]:focus:not([readonly])+label, textarea.materialize-textarea:focus:not([readonly])+label{color: #11cdd4;} @media only screen and (min-width: 1201px){a:hover, h1 a:hover, h2 a:hover, h3 a:hover, h4 a:hover, h5 a:hover, h6 a:hover,.qt-btn.qt-btn-ghost:hover{color:#03e9f1;}.qt-content-aside a:hover,.qt-btn.qt-btn-ghost:hover{color: #c60038;}.qt-btn-primary:hover, input[type="submit"]:hover{background-color:#03e9f1; color: #fff;}.qt-btn-secondary:hover,.qt-tags a:hover,.qt-mplayer:hover .qt-mplayer__play:hover,.qt-mplayer__volume:hover,.qt-mplayer__cart:hover,.qt-mplayer__prev:hover,.qt-mplayer__next:hover,.qt-mplayer__playlistbtn:hover{background-color: #c60038; color: #fff;} }.woocommerce div.product p.price,.woocommerce div.product span.price,.woocommerce ul.products li.product .price {color: #ff0d51 !important;}.qt-body.woocommerce li.product{ background-color: #1c2020 !important;}.qt-body.woocommerce div.product .woocommerce-tabs ul.tabs li.active,.qt-accent,.woocommerce #respond input#submit,.woocommerce a.button,.woocommerce button.button,.woocommerce input.button,.woocommerce button.button.alt{background-color: #11cdd4 !important; color: #fff;}.woocommerce span.onsale,.woocommerce #respond input#submit.alt .woocommerce a.button.alt,.woocommerce input.button.alt{background-color: #ff0d51 !important }.woocommerce #respond input#submit:hover,.woocommerce a.button:hover,.woocommerce button.button:hover,.woocommerce input.button:hover,.woocommerce-tabs ul.tabs li:hover,.woocommerce button.button.alt:hover{background-color:#03e9f1 !important; color: #fff;} </style>
+<style>.edd-js-none .edd-has-js, .edd-js .edd-no-js, body.edd-js input.edd-no-js { display: none; }</style>
+<style id='kentha-textfx-inline-css'>
+/* Shortcode dynamically generated CSS */
+					.qt-qttabsfbaee-sagecrow-the-flock .qt-txtfx--london { color: #5F7289}
+					.qt-qttabsfbaee-sagecrow-the-flock .qt-txtfx--london.qt-txtfxstart { color: #FFFFFF}
+					.qt-qttabsfbaee-sagecrow-the-flock .qt-txtfx--london::before { background: #FF0049}
+/* Shortcode dynamically generated CSS */
+					.qt-qttabsffed-new-album .qt-txtfx--london { color: #5F7289}
+					.qt-qttabsffed-new-album .qt-txtfx--london.qt-txtfxstart { color: #FFFFFF}
+					.qt-qttabsffed-new-album .qt-txtfx--london::before { background: #FF0049}
+/* Shortcode dynamically generated CSS */
+					.qt-qttabsfeab-sagecrow-the-flock .qt-txtfx--london { color: #5F7289}
+					.qt-qttabsfeab-sagecrow-the-flock .qt-txtfx--london.qt-txtfxstart { color: #FFFFFF}
+					.qt-qttabsfeab-sagecrow-the-flock .qt-txtfx--london::before { background: #FF0049}
+/* Shortcode dynamically generated CSS */
+					.qt-qttabsfad-new-album .qt-txtfx--london { color: #5F7289}
+					.qt-qttabsfad-new-album .qt-txtfx--london.qt-txtfxstart { color: #FFFFFF}
+					.qt-qttabsfad-new-album .qt-txtfx--london::before { background: #FF0049}
+</style>
+<style>/* Shortcode dynamically generated CSS */
+					.qt-qttabsfeab-sagecrow-the-flock .qt-txtfx--london { color: #5F7289}
+					.qt-qttabsfeab-sagecrow-the-flock .qt-txtfx--london.qt-txtfxstart { color: #FFFFFF}
+					.qt-qttabsfeab-sagecrow-the-flock .qt-txtfx--london::before { background: #FF0049}/* Shortcode dynamically generated CSS */
+					.qt-qttabsfad-new-album .qt-txtfx--london { color: #5F7289}
+					.qt-qttabsfad-new-album .qt-txtfx--london.qt-txtfxstart { color: #FFFFFF}
+					.qt-qttabsfad-new-album .qt-txtfx--london::before { background: #FF0049}</style><style>
+@font-face{font-family:'Material Icons';font-style:normal;font-weight:400;src:url('assets/Material Icons.ttf') format('truetype')}@font-face{font-family:'FontAwesome';src:url('assets/FontAwesome original family.woff2') format('woff2')}.material-icons,.qticon,.qtmusicplayer-trackitem .material-icons,.qt-play .material-icons,.qt-playthis .material-icons{font-family:'Material Icons'!important;font-weight:normal;font-style:normal;display:inline-block;line-height:1;text-transform:none;letter-spacing:normal;white-space:nowrap;font-feature-settings:'liga';-webkit-font-feature-settings:'liga'}.fas,.fas:before,.fab,.fab:before,.qt-socialicon,.qt-socialicon:before{font-family:'FontAwesome'!important}.fa-facebook-f:before,.qt-socicon-facebook:before{content:'\f09a'!important}.qt-socicon-instagram:before{content:'\f16d'!important}.qt-socicon-soundcloud:before{content:'\f1be'!important}.qt-socicon-youtube:before{content:'\f16a'!important}
+html{scroll-behavior:smooth;scroll-padding-top:90px}body{overflow-x:hidden}.qt-bodybg{background-size:cover}.qt-txtfx--london.qt-txtfxstart{opacity:1}.qt-txtfx--london.qt-txtfxstart:before{transform:scaleX(0)!important}.qt-3dswitch,#qt3dswitchmob,.qt-mplayer__btnspacer{display:none!important}#qt-mobile-menu{transform:translateX(-105%);transition:transform .2s;z-index:10001}#qt-mobile-menu.recovery-open{transform:translateX(0)}.recovery-note{position:fixed;bottom:12px;right:12px;z-index:10010;color:white;background:#151515e8;border:1px solid #555;padding:10px 14px;max-width:330px;font:13px/1.5 'Open Sans',sans-serif;box-shadow:0 4px 20px #0007}.recovery-note a{color:#11cdd4}.recovery-note button{background:none;color:white;border:0;cursor:pointer;font:20px sans-serif;margin-left:8px}dialog{background:#111;color:white;border:1px solid #11cdd4;max-width:min(500px,90vw);padding:24px;z-index:20000}dialog::backdrop{background:#000a}dialog button{background:#11cdd4;color:#111;padding:12px 22px;border:0;margin-top:20px;cursor:pointer}.qt-headings{cursor:pointer}#recovery-source{margin:0} @media(max-width:767px){.recovery-note{font-size:12px;max-width:270px}}</style><meta name="description" content="SageCrow The Flock: funk, hip hop, soul and spoken word from Eugene, Oregon. Listen to the nine-song album and meet the artists."><link rel="canonical" href="https://sagecrowtheflock.com/"><meta property="og:title" content="SageCrow The Flock"><meta property="og:description" content="Music, artists and the original SageCrow The Flock album."><meta property="og:type" content="website"><meta property="og:url" content="https://sagecrowtheflock.com/"><meta property="og:image" content="https://sagecrowtheflock.com/assets/6f7da4bfcdfc-SCTF_Front_CVR-670x670.png"><link rel="icon" href="/assets/21e703177b73-SCTF_Logo_Only-60x60.png"><link rel="stylesheet" href="/site.css"></head><body id="qtBody" class="home page-template page-template-page-visualcomposer page-template-page-visualcomposer-php page page-id-747 theme-kentha qtapl-woocommerce woocommerce-no-js edd-js-none  woocommerce woomanual kentha-woocommerce-body qt-body qt-template-page-visualcomposer qt-hq-parallax elementor-default elementor-kit-11 elementor-page elementor-page-747" data-start>
+			<div class="qt-bodybg qt-bottomlayer-bg" data-bgimage="assets/Original%20band%20background.jpg" style="background-image:url(&quot;assets/Original%20band%20background.jpg&quot;)" data-parallax="0"></div>
+			
+				<div id="qt-mobile-menu" class="side-nav qt-content-primary">
+			<ul class="qt-side-nav  qt-dropdown-menu">
+	<li>
+		<span class="qt-closesidenav">
+			<i class='material-icons'>close</i> Close		</span>
+	</li>
+				<li class="qt-social-linkicon">
+				<a href="https://www.youtube.com/channel/UCBjei-1ndDaubLSKO14qW6w" class="qw-disableembedding qw_social" target="_blank" aria-label="SageCrow on Youtube" rel="noopener noreferrer"><i class="qt-socicon-youtube qt-socialicon"></i>
+				</a>
+			</li>
+					<li class="qt-social-linkicon">
+				<a href="https://soundcloud.com/sagecrowtheflock" class="qw-disableembedding qw_social" target="_blank" aria-label="SageCrow on Soundcloud" rel="noopener noreferrer"><i class="qt-socicon-soundcloud qt-socialicon"></i>
+				</a>
+			</li>
+					<li class="qt-social-linkicon">
+				<a href="https://instagram.com/sagecrowtheflock" class="qw-disableembedding qw_social" target="_blank" aria-label="SageCrow on Instagram" rel="noopener noreferrer"><i class="qt-socicon-instagram qt-socialicon"></i>
+				</a>
+			</li>
+					<li class="qt-social-linkicon">
+				<a href="https://www.facebook.com/sagecrowmusic" class="qw-disableembedding qw_social" target="_blank" aria-label="SageCrow on Facebook" rel="noopener noreferrer"><i class="qt-socicon-facebook qt-socialicon"></i>
+				</a>
+			</li>
+			<li class="qt-clearfix">
+	</li>
+	<li id="menu-item-1337" class="menu-item menu-item-type-custom menu-item-object-custom current-menu-item current_page_item menu-item-home menu-item-1337 qt-menuitem"><a href="#home" aria-current="page">Home</a></li>
+<li id="menu-item-1330" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-1330 qt-menuitem"><a href="#album">Music</a></li>
+<li id="menu-item-1331" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-1331 qt-menuitem"><a href="#artists">Artists</a></li>
+<li id="menu-item-1332" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-1332 qt-menuitem"><a href="#booking">Contact</a></li>
+</ul>		</div>
+
+		
+		<div id="qtMasterContainter" class="qt-parentcontainer">
+
+			<nav class="qt-menubar qt-menubar-default nav-wrapper hide-on-xl-and-down">
+	<div class="qt-content-primary-dark qt-menubg-color">
+			</div>
+	<div class="qt-container-l">
+		<ul class="qt-menu-secondary">
+						<li class="qt-soc-count qt-social-linkicon">
+				<a href="https://www.facebook.com/sagecrowmusic" class="qw-disableembedding qw_social" target="_blank" aria-label="SageCrow on Facebook" rel="noopener noreferrer"><i class="qt-socicon-facebook qt-socialicon"></i>
+								</a>
+			</li>
+					<li class="qt-soc-count qt-social-linkicon">
+				<a href="https://instagram.com/sagecrowtheflock" class="qw-disableembedding qw_social" target="_blank" aria-label="SageCrow on Instagram" rel="noopener noreferrer"><i class="qt-socicon-instagram qt-socialicon"></i>
+								</a>
+			</li>
+					<li class="qt-soc-count qt-social-linkicon">
+				<a href="https://soundcloud.com/sagecrowtheflock" class="qw-disableembedding qw_social" target="_blank" aria-label="SageCrow on Soundcloud" rel="noopener noreferrer"><i class="qt-socicon-soundcloud qt-socialicon"></i>
+								</a>
+			</li>
+					<li class="qt-soc-count qt-social-linkicon">
+				<a href="https://www.youtube.com/channel/UCBjei-1ndDaubLSKO14qW6w" class="qw-disableembedding qw_social" target="_blank" aria-label="SageCrow on Youtube" rel="noopener noreferrer"><i class="qt-socicon-youtube qt-socialicon"></i>
+								</a>
+			</li>
+				</ul>
+	</div>
+	<ul class="qt-desktopmenu">
+		<li class="qt-logo-link"><a href="#home" class="qt-logo-link">
+			<img src="assets/7913a12b74e4-SCTF_Logo_Horizontal-e1623862686218.png" alt="Home">		</a></li>
+		<li class="menu-item menu-item-type-custom menu-item-object-custom current-menu-item current_page_item menu-item-home menu-item-1337 qt-menuitem"><a href="#home" aria-current="page">Home</a></li>
+<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-1330 qt-menuitem"><a href="#album">Music</a></li>
+<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-1331 qt-menuitem"><a href="#artists">Artists</a></li>
+<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-1332 qt-menuitem"><a href="#booking">Contact</a></li>
+				<li class="right qt-3dswitch">
+			<a href="#" id="qt3dswitch" data-3dfx class="qt-morphbtn right">
+				<i>
+					<span class="qt-top"></span>
+					<span class="qt-middle"></span>
+					<span class="qt-bottom"></span>
+				</i>
+			</a>
+		</li>
+			</ul>
+		<div class="qt-container-l">
+		<ul id="qtBreadcrumb" class="qt-breadcrumb qt-item-metas qt-clearfix">
+
+	</ul>
+
+	</div>
+	</nav>
+						<div id="qt-mob-navbar" class="qt-mobilemenu hide-on-xl-only qt-center qt-content-primary">
+				<span id="qwMenuToggle" role="button" aria-label="Open navigation" aria-controls="qt-mobile-menu" aria-expanded="false" data-activates="qt-mobile-menu" class="qt-menuswitch button-collapse qt-btn qt-btn-xl left">
+	<i class='material-icons'>
+	  menu
+	</i>
+</span>
+<a class="qt-logo-text" href="#home"><img src="assets/7913a12b74e4-SCTF_Logo_Horizontal-e1623862686218.png" alt="Home"></a>
+<span id="qt3dswitchmob" data-3dfx class="qt-btn qt-btn-xl right">
+	<i class='material-icons'>
+	  chevron_right
+	</i>
+</span>
+			</div>
+			<!-- ======================= MAIN SECTION  ======================= -->
+<div id="maincontent">
+	<div class="qt-main qt-clearfix qt-3dfx-content qt-page-visualcomposer">
+					<div id="qtPageBg"   data-start="opacity:1" data-50p="opacity:0" >
+					<div class="qt-pagebg-in"></div>
+					<div class="qt-darken-bg-40"></div>
+	</div>
+		<div id="qtarticle" class="qt-main-contents post-747 page type-page status-publish hentry">
+					<div data-elementor-type="wp-page" data-elementor-id="747" class="elementor elementor-747">
+						<section class="elementor-section elementor-top-section elementor-element elementor-element-07b41cc elementor-section-height-full elementor-section-boxed elementor-section-height-default elementor-section-items-middle" data-id="07b41cc" data-element_type="section" id="home" data-settings="{&quot;background_background&quot;:&quot;classic&quot;,&quot;shape_divider_bottom&quot;:&quot;tilt&quot;}">
+					<div class="elementor-shape elementor-shape-bottom" data-negative="false">
+			<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 100" preserveAspectRatio="none">
+	<path class="elementor-shape-fill" d="M0,6V0h1000v100L0,6z"/>
+</svg>		</div>
+					<div class="elementor-container elementor-column-gap-default">
+					<div class="elementor-column elementor-col-100 elementor-top-column elementor-element elementor-element-cbd13e7" data-id="cbd13e7" data-element_type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-a604b7c elementor-widget elementor-widget-kentha-elementor-section-caption" data-id="a604b7c" data-element_type="widget" data-widget_type="kentha-elementor-section-caption.default">
+				<div class="elementor-widget-container">
+					<h2 id="qttabsfeab-sagecrow-the-flock" class="qt-center qt-qttabsfeab-sagecrow-the-flock qt-textfx-wrap qt-fontsize-h1">
+								<span class="qt-txtfx qt-txtfx--london qt-txtfxstart" data-letters="SageCrow The Flock">SageCrow The Flock</span>
+							</h2>
+				<div data-kentha-customstyles="/* Shortcode dynamically generated CSS */
+					.qt-qttabsfeab-sagecrow-the-flock .qt-txtfx--london { color: #5F7289}
+					.qt-qttabsfeab-sagecrow-the-flock .qt-txtfx--london.qt-txtfxstart { color: #FFFFFF}
+					.qt-qttabsfeab-sagecrow-the-flock .qt-txtfx--london::before { background: #FF0049}"></div>
+				</div>
+				</div>
+				<section class="elementor-section elementor-inner-section elementor-element elementor-element-daf1287 elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="daf1287" data-element_type="section">
+						<div class="elementor-container elementor-column-gap-default">
+					<div class="elementor-column elementor-col-100 elementor-inner-column elementor-element elementor-element-9a062e0" data-id="9a062e0" data-element_type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-8c96baa elementor-widget elementor-widget-kentha-elementor-button" data-id="8c96baa" data-element_type="widget" data-widget_type="kentha-elementor-button.default">
+				<div class="elementor-widget-container">
+			<p class="aligncenter"><a href="#album" data-open-player="0" class="btn kentha-btn qt-btn qt-btn-ghost aligncenter qwNoAjax"><span><i class="material-icons">play_arrow</i> PLAY NOW</span></a></p>		</div>
+				</div>
+					</div>
+		</div>
+					</div>
+		</section>
+					</div>
+		</div>
+					</div>
+		</section>
+				<section class="elementor-section elementor-top-section elementor-element elementor-element-be2d1f3 elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="be2d1f3" data-element_type="section">
+						<div class="elementor-container elementor-column-gap-default">
+					<div class="elementor-column elementor-col-100 elementor-top-column elementor-element elementor-element-6e4d32c" data-id="6e4d32c" data-element_type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-4366b76 elementor-widget elementor-widget-kentha-elementor-event-featured" data-id="4366b76" data-element_type="widget" data-widget_type="kentha-elementor-event-featured.default">
+				<div class="elementor-widget-container">
+					<div class="kentha-elementor-event-featured">
+							</div>
+				</div>
+				</div>
+				<div class="elementor-element elementor-element-e6361a8 elementor-widget elementor-widget-kentha-elementor-event-list" data-id="e6361a8" data-element_type="widget" data-widget_type="kentha-elementor-event-list.default">
+				<div class="elementor-widget-container">
+					<div class="kentha-elementor-event-featured">
+								</div>
+				</div>
+				</div>
+					</div>
+		</div>
+					</div>
+		</section>
+				<section class="elementor-section elementor-top-section elementor-element elementor-element-451242f elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="451242f" data-element_type="section" data-settings="{&quot;background_background&quot;:&quot;gradient&quot;}">
+						<div class="elementor-container elementor-column-gap-default">
+					<div class="elementor-column elementor-col-100 elementor-top-column elementor-element elementor-element-fb74607" data-id="fb74607" data-element_type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-f386e69 elementor-widget elementor-widget-kentha-elementor-section-caption" data-id="f386e69" data-element_type="widget" id="album" data-widget_type="kentha-elementor-section-caption.default">
+				<div class="elementor-widget-container">
+					<h2 id="qttabsfad-new-album" class="qt-center qt-qttabsfad-new-album qt-textfx-wrap qt-fontsize-h1">
+								<span class="qt-txtfx qt-txtfx--london qt-txtfxstart" data-letters="THE FLOCK">THE FLOCK</span>
+							</h2>
+				<div data-kentha-customstyles="/* Shortcode dynamically generated CSS */
+					.qt-qttabsfad-new-album .qt-txtfx--london { color: #5F7289}
+					.qt-qttabsfad-new-album .qt-txtfx--london.qt-txtfxstart { color: #FFFFFF}
+					.qt-qttabsfad-new-album .qt-txtfx--london::before { background: #FF0049}"></div>
+				</div>
+				</div>
+				<section class="elementor-section elementor-inner-section elementor-element elementor-element-da5d4f8 elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="da5d4f8" data-element_type="section" data-settings="{&quot;background_background&quot;:&quot;slideshow&quot;,&quot;background_slideshow_gallery&quot;:[{&quot;id&quot;:1314,&quot;url&quot;:&quot;https:\/\/sagecrowtheflock.com\/wp-content\/uploads\/2021\/06\/Ben-Scharf-Profile-Pics.png&quot;},{&quot;id&quot;:1317,&quot;url&quot;:&quot;https:\/\/sagecrowtheflock.com\/wp-content\/uploads\/2021\/06\/John-Mambira-Profile-Pics.png&quot;},{&quot;id&quot;:1308,&quot;url&quot;:&quot;https:\/\/sagecrowtheflock.com\/wp-content\/uploads\/2021\/06\/Dorian-Profile-Pics.png&quot;},{&quot;id&quot;:1311,&quot;url&quot;:&quot;https:\/\/sagecrowtheflock.com\/wp-content\/uploads\/2021\/06\/Matt-Profile-Pics.png&quot;},{&quot;id&quot;:1305,&quot;url&quot;:&quot;https:\/\/sagecrowtheflock.com\/wp-content\/uploads\/2017\/11\/Sage-Profile-Pics.png&quot;},{&quot;id&quot;:1303,&quot;url&quot;:&quot;https:\/\/sagecrowtheflock.com\/wp-content\/uploads\/2021\/06\/Jorah-Profile-Pics.png&quot;},{&quot;id&quot;:1295,&quot;url&quot;:&quot;https:\/\/sagecrowtheflock.com\/wp-content\/uploads\/2017\/11\/Samira-Pics.png&quot;},{&quot;id&quot;:1298,&quot;url&quot;:&quot;https:\/\/sagecrowtheflock.com\/wp-content\/uploads\/2021\/06\/m5-Profile-Pics.png&quot;},{&quot;id&quot;:1291,&quot;url&quot;:&quot;https:\/\/sagecrowtheflock.com\/wp-content\/uploads\/2017\/11\/Ratie-D-Profile-Pics.png&quot;}],&quot;background_slideshow_ken_burns&quot;:&quot;yes&quot;,&quot;background_slideshow_loop&quot;:&quot;yes&quot;,&quot;background_slideshow_slide_duration&quot;:5000,&quot;background_slideshow_slide_transition&quot;:&quot;fade&quot;,&quot;background_slideshow_transition_duration&quot;:500,&quot;background_slideshow_ken_burns_zoom_direction&quot;:&quot;in&quot;}">
+							<div class="elementor-background-overlay"></div>
+							<div class="elementor-container elementor-column-gap-default">
+					<div class="elementor-column elementor-col-50 elementor-inner-column elementor-element elementor-element-d299815" data-id="d299815" data-element_type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-c3ec462 elementor-widget elementor-widget-image" data-id="c3ec462" data-element_type="widget" data-widget_type="image.default">
+				<div class="elementor-widget-container">
+													<img fetchpriority="high" decoding="async" width="756" height="524" src="assets/7b6cb6d91b3d-SageCrow_CD_Mockup-1-1600x1108.png" class="attachment-medium size-medium wp-image-1198" alt="" sizes="(max-width: 756px) 100vw, 756px" />													</div>
+				</div>
+				<div class="elementor-element elementor-element-4e3618c elementor-align-left elementor-mobile-align-justify elementor-widget__width-auto elementor-widget elementor-widget-button" data-id="4e3618c" data-element_type="widget" data-widget_type="button.default">
+				<div class="elementor-widget-container">
+					<div class="elementor-button-wrapper">
+			<a class="elementor-button elementor-button-link elementor-size-md" href="mailto:sagecrowtheflock@gmail.com?subject=SageCrow%20The%20Flock%20CD%20inquiry" target="_blank">
+						<span class="elementor-button-content-wrapper">
+						<span class="elementor-button-text">ASK ABOUT CDS</span>
+		</span>
+					</a>
+		</div>
+				</div>
+				</div>
+					</div>
+		</div>
+				<div class="elementor-column elementor-col-50 elementor-inner-column elementor-element elementor-element-ae16bb4" data-id="ae16bb4" data-element_type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-679b6ea elementor-widget elementor-widget-kentha-elementor-playlist-album" data-id="679b6ea" data-element_type="widget" data-widget_type="kentha-elementor-playlist-album.default">
+				<div class="elementor-widget-container">
+						<div class="qt-playlist-large">
+				<ul class="qt-playlist">
+								<li class="qtmusicplayer-trackitem">
+									<img decoding="async" src="assets/6f7da4bfcdfc-SCTF_Front_CVR-670x670.png" alt="Cover">
+								<button type="button" class="qt-play qt-link-sec qtmusicplayer-play-btn" data-open-player="0" aria-label="Listen to Joyride"><i class="material-icons" aria-hidden="true">play_circle_filled</i></button>
+				<p>
+					<span class="qt-tit">01. Joyride</span><br>
+					<span class="qt-art">
+						SageCrow The Flock					</span>
+				</p>
+							</li>
+
+						<li class="qtmusicplayer-trackitem">
+									<img decoding="async" src="assets/6f7da4bfcdfc-SCTF_Front_CVR-670x670.png" alt="Cover">
+								<button type="button" class="qt-play qt-link-sec qtmusicplayer-play-btn" data-open-player="1" aria-label="Listen to Really Real"><i class="material-icons" aria-hidden="true">play_circle_filled</i></button>
+				<p>
+					<span class="qt-tit">02. Really Real</span><br>
+					<span class="qt-art">
+						SageCrow The Flock					</span>
+				</p>
+							</li>
+
+						<li class="qtmusicplayer-trackitem">
+									<img decoding="async" src="assets/6f7da4bfcdfc-SCTF_Front_CVR-670x670.png" alt="Cover">
+								<button type="button" class="qt-play qt-link-sec qtmusicplayer-play-btn" data-open-player="2" aria-label="Listen to Outta Time"><i class="material-icons" aria-hidden="true">play_circle_filled</i></button>
+				<p>
+					<span class="qt-tit">03. Outta Time</span><br>
+					<span class="qt-art">
+						SageCrow The Flock					</span>
+				</p>
+							</li>
+
+						<li class="qtmusicplayer-trackitem">
+									<img decoding="async" src="assets/6f7da4bfcdfc-SCTF_Front_CVR-670x670.png" alt="Cover">
+								<button type="button" class="qt-play qt-link-sec qtmusicplayer-play-btn" data-open-player="3" aria-label="Listen to Give It To Ya"><i class="material-icons" aria-hidden="true">play_circle_filled</i></button>
+				<p>
+					<span class="qt-tit">04. Give It To Ya</span><br>
+					<span class="qt-art">
+						SageCrow The Flock					</span>
+				</p>
+							</li>
+
+						<li class="qtmusicplayer-trackitem">
+									<img decoding="async" src="assets/6f7da4bfcdfc-SCTF_Front_CVR-670x670.png" alt="Cover">
+								<button type="button" class="qt-play qt-link-sec qtmusicplayer-play-btn" data-open-player="4" aria-label="Listen to Joyride Interlude"><i class="material-icons" aria-hidden="true">play_circle_filled</i></button>
+				<p>
+					<span class="qt-tit">05. Joyride Interlude</span><br>
+					<span class="qt-art">
+						SageCrow The Flock					</span>
+				</p>
+							</li>
+
+						<li class="qtmusicplayer-trackitem">
+									<img decoding="async" src="assets/6f7da4bfcdfc-SCTF_Front_CVR-670x670.png" alt="Cover">
+								<button type="button" class="qt-play qt-link-sec qtmusicplayer-play-btn" data-open-player="5" aria-label="Listen to Stand Up"><i class="material-icons" aria-hidden="true">play_circle_filled</i></button>
+				<p>
+					<span class="qt-tit">06. Stand Up</span><br>
+					<span class="qt-art">
+						SageCrow The Flock					</span>
+				</p>
+							</li>
+
+						<li class="qtmusicplayer-trackitem">
+									<img decoding="async" src="assets/6f7da4bfcdfc-SCTF_Front_CVR-670x670.png" alt="Cover">
+								<button type="button" class="qt-play qt-link-sec qtmusicplayer-play-btn" data-open-player="6" aria-label="Listen to Baby You Got This"><i class="material-icons" aria-hidden="true">play_circle_filled</i></button>
+				<p>
+					<span class="qt-tit">07. Baby You Got This</span><br>
+					<span class="qt-art">
+						SageCrow The Flock					</span>
+				</p>
+							</li>
+
+						<li class="qtmusicplayer-trackitem">
+									<img decoding="async" src="assets/6f7da4bfcdfc-SCTF_Front_CVR-670x670.png" alt="Cover">
+								<button type="button" class="qt-play qt-link-sec qtmusicplayer-play-btn" data-open-player="7" aria-label="Listen to WTTF Intro"><i class="material-icons" aria-hidden="true">play_circle_filled</i></button>
+				<p>
+					<span class="qt-tit">08. WTTF Intro</span><br>
+					<span class="qt-art">
+						SageCrow The Flock					</span>
+				</p>
+							</li>
+
+						<li class="qtmusicplayer-trackitem">
+									<img decoding="async" src="assets/6f7da4bfcdfc-SCTF_Front_CVR-670x670.png" alt="Cover">
+								<button type="button" class="qt-play qt-link-sec qtmusicplayer-play-btn" data-open-player="8" aria-label="Listen to Welcome To The Future"><i class="material-icons" aria-hidden="true">play_circle_filled</i></button>
+				<p>
+					<span class="qt-tit">09. Welcome To The Future</span><br>
+					<span class="qt-art">
+						SageCrow The Flock					</span>
+				</p>
+							</li>
+
+							</ul>
+			</div>
+					</div>
+				</div>
+				<div class="elementor-element elementor-element-7e11809 elementor-align-left elementor-mobile-align-justify elementor-widget__width-auto elementor-widget elementor-widget-button" data-id="7e11809" data-element_type="widget" data-widget_type="button.default">
+				<div class="elementor-widget-container">
+					<div class="elementor-button-wrapper">
+			<a class="elementor-button elementor-button-link elementor-size-md" href="mailto:sagecrowtheflock@gmail.com?subject=SageCrow%20The%20Flock%20CD%20inquiry" target="_blank">
+						<span class="elementor-button-content-wrapper">
+						<span class="elementor-button-text">ASK ABOUT CDS</span>
+		</span>
+					</a>
+		</div>
+				</div>
+				</div>
+				<div class="elementor-element elementor-element-b3e97e8 elementor-align-left elementor-mobile-align-justify elementor-widget__width-auto elementor-widget elementor-widget-button" data-id="b3e97e8" data-element_type="widget" data-widget_type="button.default">
+				<div class="elementor-widget-container">
+					<div class="elementor-button-wrapper">
+			<a class="elementor-button elementor-button-link elementor-size-md" href="https://sagecrowtheflock.bandcamp.com/album/sagecrow-the-flock" target="_blank">
+						<span class="elementor-button-content-wrapper">
+						<span class="elementor-button-text">BUY DOWNLOAD</span>
+		</span>
+					</a>
+		</div>
+				</div>
+				</div>
+					</div>
+		</div>
+					</div>
+		</section>
+					</div>
+		</div>
+					</div>
+		</section>
+				<section class="elementor-section elementor-top-section elementor-element elementor-element-597104b elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="597104b" data-element_type="section">
+						<div class="elementor-container elementor-column-gap-default">
+						</div>
+		</section>
+				<section class="elementor-section elementor-top-section elementor-element elementor-element-5fb1ae2 elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="5fb1ae2" data-element_type="section" data-settings="{&quot;background_background&quot;:&quot;classic&quot;,&quot;shape_divider_top&quot;:&quot;triangle&quot;}">
+							<div class="elementor-background-overlay"></div>
+						<div class="elementor-shape elementor-shape-top" data-negative="false">
+			<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 100" preserveAspectRatio="none">
+	<path class="elementor-shape-fill" d="M500,98.9L0,6.1V0h1000v6.1L500,98.9z"/>
+</svg>		</div>
+					<div class="elementor-container elementor-column-gap-default">
+					<div class="elementor-column elementor-col-100 elementor-top-column elementor-element elementor-element-ac0592a" data-id="ac0592a" data-element_type="column" id="artists">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-19906fd elementor-widget elementor-widget-kentha-elementor-cards-grid" data-id="19906fd" data-element_type="widget" data-widget_type="kentha-elementor-cards-grid.default">
+				<div class="elementor-widget-container">
+			
+			<div id="kentha-elementor-cards-grid-747-9861eec80c4f2c4a7f58a017149466b2" class="kentha-elementor-cards-grid row">
+								<div class="col s12 m3 l4">
+					<article class="qt-part-archive-item qt-carditem qt-artist qt-card qt-paper qt-interactivecard qt-scrollbarstyle post-1163 artist type-artist status-publish has-post-thumbnail hentry artistgenre-funk artistgenre-hip-hop artistgenre-soul">
+	<div class="qt-iteminner">
+		<div class="qt-imagelink" data-artist="michael-kay-klindt-aka-scoob" role="button" tabindex="0" aria-label="About ‘Michael Kay’ Klindt aka Scoob" >
+			<span class="qt-header-bg qt-bgloaded" data-bgimage="assets/Michael%20original%20profile.jpg" style="background-image:url(&quot;assets/Michael%20original%20profile.jpg&quot;)" data-parallax="0" data-attachment="local">
+			</span>
+		</div>
+		<header class="qt-header">
+			<div class="qt-headings" data-artist="michael-kay-klindt-aka-scoob" role="button" tabindex="0" aria-label="About ‘Michael Kay’ Klindt aka Scoob">
+				<h3 class="qt-title qt-ellipsis qt-t">&#8216;Michael Kay&#8217; Klindt aka Scoob</h3>
+				<span class="qt-details qt-item-metas">
+					Eugene, OR				</span>
+				<span class="qt-capseparator"></span>
+				<i class="material-icons qt-close">close</i>
+			</div>
+			<div class="qt-actionbtn fixed-action-btn horizontal click-to-toggle">
+				<a href="#artist-michael-kay-klindt-aka-scoob" data-artist="michael-kay-klindt-aka-scoob" class="btn-floating btn-large qt-btn-primary">
+					<i class="material-icons">add</i>
+				</a>
+			</div>
+			<i class="material-icons qt-ho" data-artist="michael-kay-klindt-aka-scoob" role="button" tabindex="0" aria-label="About ‘Michael Kay’ Klindt aka Scoob">keyboard_arrow_down</i>
+		</header>
+		<span class="qt-animation" data-color="#ff0d51" ></span>
+		<div class="qt-content">
+			<div class="qt-summary">
+				<p>&#8216;Michael Kay’ Klindt, aka Scoob, has been writing, recording, and performing Hip Hop music since 1992 at the early age 13.  As a teenager, he was one of the youngest members of the legendary BMF, which was akin to a Eugene/Portland Wu Tang Clan with some of the region’s best [&hellip;]</p>
+			</div>
+			<footer class="qt-item-metas">
+				<a href="#artist-michael-kay-klindt-aka-scoob" data-artist="michael-kay-klindt-aka-scoob">About the artist <i class='material-icons'>arrow_forward</i></a>
+			</footer>
+		</div>
+	</div>
+</article>				</div>
+								<div class="col s12 m3 l4">
+					<article class="qt-part-archive-item qt-carditem qt-artist qt-card qt-paper qt-interactivecard qt-scrollbarstyle post-1293 artist type-artist status-publish has-post-thumbnail hentry artistgenre-funk artistgenre-hip-hop artistgenre-jazz artistgenre-soul">
+	<div class="qt-iteminner">
+		<div class="qt-imagelink" data-artist="ratie-d" role="button" tabindex="0" aria-label="About Ratie D" >
+			<span class="qt-header-bg qt-bgloaded" data-bgimage="/assets/Ratie-D.jpg" style="background-image:url(&quot;/assets/Ratie-D.jpg&quot;);background-position:center 25%" data-parallax="0" data-attachment="local">
+			</span>
+		</div>
+		<header class="qt-header">
+			<div class="qt-headings" data-artist="ratie-d" role="button" tabindex="0" aria-label="About Ratie D">
+				<h3 class="qt-title qt-ellipsis qt-t">Ratie D</h3>
+				<span class="qt-details qt-item-metas">
+					Eugene, OR&nbsp;[Zimbabwean]				</span>
+				<span class="qt-capseparator"></span>
+				<i class="material-icons qt-close">close</i>
+			</div>
+			<div class="qt-actionbtn fixed-action-btn horizontal click-to-toggle">
+				<a href="#artist-ratie-d" data-artist="ratie-d" class="btn-floating btn-large qt-btn-primary">
+					<i class="material-icons">add</i>
+				</a>
+			</div>
+			<i class="material-icons qt-ho" data-artist="ratie-d" role="button" tabindex="0" aria-label="About Ratie D">keyboard_arrow_down</i>
+		</header>
+		<span class="qt-animation" data-color="#ff0d51" ></span>
+		<div class="qt-content">
+			<div class="qt-summary">
+				<p>Ratie D is a Zimbabwean singer and songwriter who aspires to spread love and light through her music. Her music career kick started with singing in an all female acapella group Nobuntu and working with bands like  Bongolove , Desolution , Eleven Eyes, Sage Crow, Not Applikable and Thomas Mapfumo [&hellip;]</p>
+			</div>
+			<footer class="qt-item-metas">
+				<a href="#artist-ratie-d" data-artist="ratie-d">About the artist <i class='material-icons'>arrow_forward</i></a>
+			</footer>
+		</div>
+	</div>
+</article>				</div>
+								<div class="col s12 m3 l4">
+					<article class="qt-part-archive-item qt-carditem qt-artist qt-card qt-paper qt-interactivecard qt-scrollbarstyle post-369 artist type-artist status-publish has-post-thumbnail hentry artistgenre-funk artistgenre-hip-hop artistgenre-jazz artistgenre-soul">
+	<div class="qt-iteminner">
+		<div class="qt-imagelink" data-artist="samira" role="button" tabindex="0" aria-label="About Samira Lobby" >
+			<span class="qt-header-bg qt-bgloaded" data-bgimage="/assets/Samira-Lobby.jpg" style="background-image:url(&quot;/assets/Samira-Lobby.jpg&quot;);background-position:center 25%" data-parallax="0" data-attachment="local">
+			</span>
+		</div>
+		<header class="qt-header">
+			<div class="qt-headings" data-artist="samira" role="button" tabindex="0" aria-label="About Samira Lobby">
+				<h3 class="qt-title qt-ellipsis qt-t">Samira Lobby</h3>
+				<span class="qt-details qt-item-metas">
+					Eugene, OR&nbsp;[Kenyan]				</span>
+				<span class="qt-capseparator"></span>
+				<i class="material-icons qt-close">close</i>
+			</div>
+			<div class="qt-actionbtn fixed-action-btn horizontal click-to-toggle">
+				<a href="#artist-samira" data-artist="samira" class="btn-floating btn-large qt-btn-primary">
+					<i class="material-icons">add</i>
+				</a>
+			</div>
+			<i class="material-icons qt-ho" data-artist="samira" role="button" tabindex="0" aria-label="About Samira Lobby">keyboard_arrow_down</i>
+		</header>
+		<span class="qt-animation" data-color="#ff0d51" ></span>
+		<div class="qt-content">
+			<div class="qt-summary">
+				<p>Samira Lobby is an American singer based in Eugene, OR. Born on February 10th, 1992, Lobby has been recording music and performing at live shows in Eugene since her childhood. As a singer, she gained recognition and critical acclaim in 2015 when she joined Soul Vibrator &#8212; the “funkiest band [&hellip;]</p>
+			</div>
+			<footer class="qt-item-metas">
+				<a href="#artist-samira" data-artist="samira">About the artist <i class='material-icons'>arrow_forward</i></a>
+			</footer>
+		</div>
+	</div>
+</article>				</div>
+								<div class="col s12 m3 l4">
+					<article class="qt-part-archive-item qt-carditem qt-artist qt-card qt-paper qt-interactivecard qt-scrollbarstyle post-1297 artist type-artist status-publish has-post-thumbnail hentry artistgenre-funk artistgenre-hip-hop artistgenre-jazz artistgenre-soul">
+	<div class="qt-iteminner">
+		<div class="qt-imagelink" data-artist="m5" role="button" tabindex="0" aria-label="About m5 vibe" >
+			<span class="qt-header-bg qt-bgloaded" data-bgimage="/assets/m5-Vibe.jpg" style="background-image:url(&quot;/assets/m5-Vibe.jpg&quot;);background-position:center 25%" data-parallax="0" data-attachment="local">
+			</span>
+		</div>
+		<header class="qt-header">
+			<div class="qt-headings" data-artist="m5" role="button" tabindex="0" aria-label="About m5 vibe">
+				<h3 class="qt-title qt-ellipsis qt-t">m5 vibe</h3>
+				<span class="qt-details qt-item-metas">
+					Eugene, OR				</span>
+				<span class="qt-capseparator"></span>
+				<i class="material-icons qt-close">close</i>
+			</div>
+			<div class="qt-actionbtn fixed-action-btn horizontal click-to-toggle">
+				<a href="#artist-m5" data-artist="m5" class="btn-floating btn-large qt-btn-primary">
+					<i class="material-icons">add</i>
+				</a>
+			</div>
+			<i class="material-icons qt-ho" data-artist="m5" role="button" tabindex="0" aria-label="About m5 vibe">keyboard_arrow_down</i>
+		</header>
+		<span class="qt-animation" data-color="#ff0d51" ></span>
+		<div class="qt-content">
+			<div class="qt-summary">
+				<p>A poet, songwriter, hip hop artist, Army Vet and Georgia native, m5 vibe began his career on the stage 3 years ago performing at spoken word events. Placed consecutive years at poetry slams hosted by Jorah LaFleur A year after he began his journey in spoken word, he made a [&hellip;]</p>
+			</div>
+			<footer class="qt-item-metas">
+				<a href="#artist-m5" data-artist="m5">About the artist <i class='material-icons'>arrow_forward</i></a>
+			</footer>
+		</div>
+	</div>
+</article>				</div>
+								<div class="col s12 m3 l4">
+					<article class="qt-part-archive-item qt-carditem qt-artist qt-card qt-paper qt-interactivecard qt-scrollbarstyle post-1301 artist type-artist status-publish has-post-thumbnail hentry artistgenre-funk artistgenre-hip-hop artistgenre-jazz artistgenre-soul">
+	<div class="qt-iteminner">
+		<div class="qt-imagelink" data-artist="jorah-lafleur" role="button" tabindex="0" aria-label="About Jorah LaFleur" >
+			<span class="qt-header-bg qt-bgloaded" data-bgimage="/assets/Jorah-LaFluer.jpg" style="background-image:url(&quot;/assets/Jorah-LaFluer.jpg&quot;);background-position:center 25%" data-parallax="0" data-attachment="local">
+			</span>
+		</div>
+		<header class="qt-header">
+			<div class="qt-headings" data-artist="jorah-lafleur" role="button" tabindex="0" aria-label="About Jorah LaFleur">
+				<h3 class="qt-title qt-ellipsis qt-t">Jorah LaFleur</h3>
+				<span class="qt-details qt-item-metas">
+					Eugene, OR				</span>
+				<span class="qt-capseparator"></span>
+				<i class="material-icons qt-close">close</i>
+			</div>
+			<div class="qt-actionbtn fixed-action-btn horizontal click-to-toggle">
+				<a href="#artist-jorah-lafleur" data-artist="jorah-lafleur" class="btn-floating btn-large qt-btn-primary">
+					<i class="material-icons">add</i>
+				</a>
+			</div>
+			<i class="material-icons qt-ho" data-artist="jorah-lafleur" role="button" tabindex="0" aria-label="About Jorah LaFleur">keyboard_arrow_down</i>
+		</header>
+		<span class="qt-animation" data-color="#ff0d51" ></span>
+		<div class="qt-content">
+			<div class="qt-summary">
+				<p>Jorah LaFleur is a writer/performer who enjoys wearing many different hats. She finds herself on stage as a spoken word poet, event emcee, actor, and interviewer. She has been exploring the delights and challenges of writing and performing for over twenty years. Jorah is passionate about working with youth as [&hellip;]</p>
+			</div>
+			<footer class="qt-item-metas">
+				<a href="#artist-jorah-lafleur" data-artist="jorah-lafleur">About the artist <i class='material-icons'>arrow_forward</i></a>
+			</footer>
+		</div>
+	</div>
+</article>				</div>
+								<div class="col s12 m3 l4">
+					<article class="qt-part-archive-item qt-carditem qt-artist qt-card qt-paper qt-interactivecard qt-scrollbarstyle post-368 artist type-artist status-publish has-post-thumbnail hentry artistgenre-hip-hop">
+	<div class="qt-iteminner">
+		<div class="qt-imagelink" data-artist="sage" role="button" tabindex="0" aria-label="About Sage" >
+			<span class="qt-header-bg qt-bgloaded" data-bgimage="/assets/Sage.jpg" style="background-image:url(&quot;/assets/Sage.jpg&quot;);background-position:center 25%" data-parallax="0" data-attachment="local">
+			</span>
+		</div>
+		<header class="qt-header">
+			<div class="qt-headings" data-artist="sage" role="button" tabindex="0" aria-label="About Sage">
+				<h3 class="qt-title qt-ellipsis qt-t">Sage</h3>
+				<span class="qt-details qt-item-metas">
+					Eugene, OR				</span>
+				<span class="qt-capseparator"></span>
+				<i class="material-icons qt-close">close</i>
+			</div>
+			<div class="qt-actionbtn fixed-action-btn horizontal click-to-toggle">
+				<a href="#artist-sage" data-artist="sage" class="btn-floating btn-large qt-btn-primary">
+					<i class="material-icons">add</i>
+				</a>
+			</div>
+			<i class="material-icons qt-ho" data-artist="sage" role="button" tabindex="0" aria-label="About Sage">keyboard_arrow_down</i>
+		</header>
+		<span class="qt-animation" data-color="#ff0d51" ></span>
+		<div class="qt-content">
+			<div class="qt-summary">
+				<p>Sage has been building beats for over 25 years. He has established himself as a northwest hip hop pioneer and producer for legendary groups such as The Organics, Dirt Bag Foundation and We Tribe. With his taste for dirty sample based tracks he found himself right at home early on [&hellip;]</p>
+			</div>
+			<footer class="qt-item-metas">
+				<a href="#artist-sage" data-artist="sage">About the artist <i class='material-icons'>arrow_forward</i></a>
+			</footer>
+		</div>
+	</div>
+</article>				</div>
+								<div class="col s12 m3 l4">
+					<article class="qt-part-archive-item qt-carditem qt-artist qt-card qt-paper qt-interactivecard qt-scrollbarstyle post-1310 artist type-artist status-publish has-post-thumbnail hentry artistgenre-funk artistgenre-fusion artistgenre-hip-hop artistgenre-jazz">
+	<div class="qt-iteminner">
+		<div class="qt-imagelink" data-artist="matt-calkins" role="button" tabindex="0" aria-label="About Matt Calkins" >
+			<span class="qt-header-bg qt-bgloaded" data-bgimage="assets/Matt%20original%20profile.jpg" style="background-image:url(&quot;assets/Matt%20original%20profile.jpg&quot;)" data-parallax="0" data-attachment="local">
+			</span>
+		</div>
+		<header class="qt-header">
+			<div class="qt-headings" data-artist="matt-calkins" role="button" tabindex="0" aria-label="About Matt Calkins">
+				<h3 class="qt-title qt-ellipsis qt-t">Matt Calkins</h3>
+				<span class="qt-details qt-item-metas">
+					Eugene, OR				</span>
+				<span class="qt-capseparator"></span>
+				<i class="material-icons qt-close">close</i>
+			</div>
+			<div class="qt-actionbtn fixed-action-btn horizontal click-to-toggle">
+				<a href="#artist-matt-calkins" data-artist="matt-calkins" class="btn-floating btn-large qt-btn-primary">
+					<i class="material-icons">add</i>
+				</a>
+			</div>
+			<i class="material-icons qt-ho" data-artist="matt-calkins" role="button" tabindex="0" aria-label="About Matt Calkins">keyboard_arrow_down</i>
+		</header>
+		<span class="qt-animation" data-color="#ff0d51" ></span>
+		<div class="qt-content">
+			<div class="qt-summary">
+				<p>Saxophonist Matt Calkins from Eugene Or, was once described as “what angels sound like when they break dance.” (Serena Markstrom, Register Guard)  Living in Corvallis Or. in the 90’s allowed him to be part of a music scene that wasn’t afraid to be dense, aggressive, and funky. Eventually becoming a [&hellip;]</p>
+			</div>
+			<footer class="qt-item-metas">
+				<a href="#artist-matt-calkins" data-artist="matt-calkins">About the artist <i class='material-icons'>arrow_forward</i></a>
+			</footer>
+		</div>
+	</div>
+</article>				</div>
+								<div class="col s12 m3 l4">
+					<article class="qt-part-archive-item qt-carditem qt-artist qt-card qt-paper qt-interactivecard qt-scrollbarstyle post-1307 artist type-artist status-publish has-post-thumbnail hentry artistgenre-funk artistgenre-fusion artistgenre-hip-hop artistgenre-jazz">
+	<div class="qt-iteminner">
+		<div class="qt-imagelink" data-artist="dorian-crow" role="button" tabindex="0" aria-label="About Dorian Crow" >
+			<span class="qt-header-bg qt-bgloaded" data-bgimage="/assets/Dorian-Crow.jpg" style="background-image:url(&quot;/assets/Dorian-Crow.jpg&quot;);background-position:center 25%" data-parallax="0" data-attachment="local">
+			</span>
+		</div>
+		<header class="qt-header">
+			<div class="qt-headings" data-artist="dorian-crow" role="button" tabindex="0" aria-label="About Dorian Crow">
+				<h3 class="qt-title qt-ellipsis qt-t">Dorian Crow</h3>
+				<span class="qt-details qt-item-metas">
+					Eugene, OR				</span>
+				<span class="qt-capseparator"></span>
+				<i class="material-icons qt-close">close</i>
+			</div>
+			<div class="qt-actionbtn fixed-action-btn horizontal click-to-toggle">
+				<a href="#artist-dorian-crow" data-artist="dorian-crow" class="btn-floating btn-large qt-btn-primary">
+					<i class="material-icons">add</i>
+				</a>
+			</div>
+			<i class="material-icons qt-ho" data-artist="dorian-crow" role="button" tabindex="0" aria-label="About Dorian Crow">keyboard_arrow_down</i>
+		</header>
+		<span class="qt-animation" data-color="#ff0d51" ></span>
+		<div class="qt-content">
+			<div class="qt-summary">
+				<p>Dorian Crow, a graduate in jazz performance at the University of Oregon has a special knack for bringing musicians together for unique combinations of sound in the realms of jazz, rock, soul and hip-hop for the past 15 years, responsible for formations of groups such as Natural Progression and Verbal [&hellip;]</p>
+			</div>
+			<footer class="qt-item-metas">
+				<a href="#artist-dorian-crow" data-artist="dorian-crow">About the artist <i class='material-icons'>arrow_forward</i></a>
+			</footer>
+		</div>
+	</div>
+</article>				</div>
+								<div class="col s12 m3 l4">
+					<article class="qt-part-archive-item qt-carditem qt-artist qt-card qt-paper qt-interactivecard qt-scrollbarstyle post-1313 artist type-artist status-publish has-post-thumbnail hentry artistgenre-funk artistgenre-fusion artistgenre-hip-hop artistgenre-jazz">
+	<div class="qt-iteminner">
+		<div class="qt-imagelink" data-artist="ben-scharf" role="button" tabindex="0" aria-label="About Ben Scharf" >
+			<span class="qt-header-bg qt-bgloaded" data-bgimage="/assets/Ben-Scharf.jpg" style="background-image:url(&quot;/assets/Ben-Scharf.jpg&quot;);background-position:center 25%" data-parallax="0" data-attachment="local">
+			</span>
+		</div>
+		<header class="qt-header">
+			<div class="qt-headings" data-artist="ben-scharf" role="button" tabindex="0" aria-label="About Ben Scharf">
+				<h3 class="qt-title qt-ellipsis qt-t">Ben Scharf</h3>
+				<span class="qt-details qt-item-metas">
+					Eugene, OR				</span>
+				<span class="qt-capseparator"></span>
+				<i class="material-icons qt-close">close</i>
+			</div>
+			<div class="qt-actionbtn fixed-action-btn horizontal click-to-toggle">
+				<a href="#artist-ben-scharf" data-artist="ben-scharf" class="btn-floating btn-large qt-btn-primary">
+					<i class="material-icons">add</i>
+				</a>
+			</div>
+			<i class="material-icons qt-ho" data-artist="ben-scharf" role="button" tabindex="0" aria-label="About Ben Scharf">keyboard_arrow_down</i>
+		</header>
+		<span class="qt-animation" data-color="#ff0d51" ></span>
+		<div class="qt-content">
+			<div class="qt-summary">
+				<p>Ben Scharf is a creative force to be reckoned with.  He is a phenomenal keyboardist, guitarist, singer and composer who was born and raised in the mountains of Central Oregon. Ben was inspired to music very young and began with studies in classical piano when he was around 8 years [&hellip;]</p>
+			</div>
+			<footer class="qt-item-metas">
+				<a href="#artist-ben-scharf" data-artist="ben-scharf">About the artist <i class='material-icons'>arrow_forward</i></a>
+			</footer>
+		</div>
+	</div>
+</article>				</div>
+								<div class="col s12 m3 l4">
+					<article class="qt-part-archive-item qt-carditem qt-artist qt-card qt-paper qt-interactivecard qt-scrollbarstyle post-1316 artist type-artist status-publish has-post-thumbnail hentry artistgenre-funk artistgenre-fusion artistgenre-hip-hop artistgenre-jazz">
+	<div class="qt-iteminner">
+		<div class="qt-imagelink" data-artist="john-mambira" role="button" tabindex="0" aria-label="About John Mambira" >
+			<span class="qt-header-bg qt-bgloaded" data-bgimage="/assets/John-Mambira.jpg" style="background-image:url(&quot;/assets/John-Mambira.jpg&quot;);background-position:center 25%" data-parallax="0" data-attachment="local">
+			</span>
+		</div>
+		<header class="qt-header">
+			<div class="qt-headings" data-artist="john-mambira" role="button" tabindex="0" aria-label="About John Mambira">
+				<h3 class="qt-title qt-ellipsis qt-t">John Mambira</h3>
+				<span class="qt-details qt-item-metas">
+					Eugene, OR&nbsp;[Zimbabwean]				</span>
+				<span class="qt-capseparator"></span>
+				<i class="material-icons qt-close">close</i>
+			</div>
+			<div class="qt-actionbtn fixed-action-btn horizontal click-to-toggle">
+				<a href="#artist-john-mambira" data-artist="john-mambira" class="btn-floating btn-large qt-btn-primary">
+					<i class="material-icons">add</i>
+				</a>
+			</div>
+			<i class="material-icons qt-ho" data-artist="john-mambira" role="button" tabindex="0" aria-label="About John Mambira">keyboard_arrow_down</i>
+		</header>
+		<span class="qt-animation" data-color="#ff0d51" ></span>
+		<div class="qt-content">
+			<div class="qt-summary">
+				<p>John Mambira is involved in many forms of art &#8211; acting, singing, dancing and playing music, from regions of southern Africa including Botswana, Zimbabwe, and South Africa. He has worked with various groups, both amateur and professional, and has taught workshops at many festivals. He is a phenomenal drummer, marimba [&hellip;]</p>
+			</div>
+			<footer class="qt-item-metas">
+				<a href="#artist-john-mambira" data-artist="john-mambira">About the artist <i class='material-icons'>arrow_forward</i></a>
+			</footer>
+		</div>
+	</div>
+</article>				</div>
+				
+			</div>
+
+			
+			<!--  POSTS CAROUSEL END ================================================== -->
+					</div>
+				</div>
+					</div>
+		</div>
+					</div>
+		</section>
+				<section class="elementor-section elementor-top-section elementor-element elementor-element-ffd8e3d elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="ffd8e3d" data-element_type="section" data-settings="{&quot;background_background&quot;:&quot;classic&quot;}">
+							<div class="elementor-background-overlay"></div>
+							<div class="elementor-container elementor-column-gap-default">
+					<div class="elementor-column elementor-col-50 elementor-top-column elementor-element elementor-element-add7e2f" data-id="add7e2f" data-element_type="column" id="booking">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-d9cda51 elementor-widget elementor-widget-heading" data-id="d9cda51" data-element_type="widget" data-widget_type="heading.default">
+				<div class="elementor-widget-container">
+			<h2 class="elementor-heading-title elementor-size-default">GET IN<br>TOUCH</h2>		</div>
+				</div>
+				<div class="elementor-element elementor-element-298f934 elementor-widget elementor-widget-text-editor" data-id="298f934" data-element_type="widget" data-widget_type="text-editor.default">
+				<div class="elementor-widget-container">
+							<p>For music, film and catalogue inquiries, get in touch.</p>						</div>
+				</div>
+				<div class="elementor-element elementor-element-996310b elementor-icon-list--layout-traditional elementor-list-item-link-full_width elementor-widget elementor-widget-icon-list" data-id="996310b" data-element_type="widget" data-widget_type="icon-list.default">
+				<div class="elementor-widget-container">
+					<ul class="elementor-icon-list-items">
+							<li class="elementor-icon-list-item">
+											<a href="mailto:sagecrowtheflock@gmail.com">
+
+												<span class="elementor-icon-list-icon">
+							<i aria-hidden="true" class="fas fa-envelope"></i>						</span>
+										<span class="elementor-icon-list-text">sagecrowtheflock@gmail.com</span>
+											</a>
+									</li>
+								<li class="elementor-icon-list-item">
+											<a href="https://www.facebook.com/sagecrowmusic" aria-label="SageCrow on Facebook" rel="noopener noreferrer">
+
+												<span class="elementor-icon-list-icon">
+							<i aria-hidden="true" class="fab fa-facebook-f"></i>						</span>
+										<span class="elementor-icon-list-text">Facebook</span>
+											</a>
+									</li>
+								<li class="elementor-icon-list-item">
+											<a href="https://sagecrowtheflock.bandcamp.com/album/sagecrow-the-flock">
+
+												<span class="elementor-icon-list-icon">
+							<i aria-hidden="true" class="fab fa-bandcamp"></i>						</span>
+										<span class="elementor-icon-list-text">Bandcamp</span>
+											</a>
+									</li>
+						</ul>
+				</div>
+				</div>
+					</div>
+		</div>
+				<div class="elementor-column elementor-col-50 elementor-top-column elementor-element elementor-element-333cd39" data-id="333cd39" data-element_type="column" data-settings="{&quot;background_background&quot;:&quot;classic&quot;}">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-1789a7e elementor-widget elementor-widget-kentha-elementor-qt-cf7" data-id="1789a7e" data-element_type="widget" data-widget_type="kentha-elementor-qt-cf7.default">
+				<div class="elementor-widget-container">
+			
+<div class="wpcf7 no-js" id="wpcf7-f1104-p747-o2" lang="en-US" dir="ltr">
+<div class="screen-reader-response"><p role="status" aria-live="polite" aria-atomic="true"></p> <ul></ul></div>
+<form id="contact-form" aria-label="Contact SageCrow">
+
+<p><label> Your Name (required)<br />
+<input size="40" class="wpcf7-form-control wpcf7-text wpcf7-validates-as-required" aria-required="true" aria-invalid="false" value="" type="text" name="your-name" required autocomplete="name" /> </label>
+</p>
+<p><label> Your Email (required)<br />
+<input size="40" class="wpcf7-form-control wpcf7-email wpcf7-validates-as-required wpcf7-text wpcf7-validates-as-email" aria-required="true" aria-invalid="false" value="" type="email" name="your-email" required autocomplete="email" /> </label>
+</p>
+<p><label> Subject<br />
+<input size="40" class="wpcf7-form-control wpcf7-text" aria-invalid="false" value="" type="text" name="your-subject" /> </label>
+</p>
+<p><label> Your Message<br />
+<textarea cols="40" rows="10" class="wpcf7-form-control wpcf7-textarea" aria-invalid="false" name="your-message" required></textarea> </label>
+</p>
+<p><input class="wpcf7-form-control wpcf7-submit has-spinner" type="submit" value="Open email" />
+</p><div class="wpcf7-response-output" aria-hidden="true"></div>
+<p class="contact-note">Opens your email app with your message. You review and send it there. You can also email <a href="mailto:sagecrowtheflock@gmail.com">sagecrowtheflock@gmail.com</a> directly.</p><p id="contact-status" role="status"></p></form>
+</div>
+		</div>
+				</div>
+					</div>
+		</div>
+					</div>
+		</section>
+				</div>
+										<div class="qt-vc_verticalmenu qt-capfont">
+						<ul>						</ul>
+					</div>
+							</div>
+			</div>
+</div>
+<!-- ======================= MAIN SECTION END ======================= -->
+
+			
+		<div class="qt-footercontainer qt-content-primary-light">
+						<div class="qt-footer-bottom qt-content-primary qt-content-aside qt-negative">
+		    	<div class="qt-container-l">
+		    		<div class="row">
+						<div class="col s12 m12 l6">
+							<span class="qt-mplayer__btnspacer qt-btn qt-btn-xl hide-on-med-and-down"><i></i></span>							<ul class="qt-menu-social">
+											<li class="qt-social-linkicon">
+				<a href="https://www.youtube.com/channel/UCBjei-1ndDaubLSKO14qW6w" class="qw-disableembedding qw_social" target="_blank" aria-label="SageCrow on Youtube" rel="noopener noreferrer"><i class="qt-socicon-youtube qt-socialicon"></i>
+				</a>
+			</li>
+					<li class="qt-social-linkicon">
+				<a href="https://soundcloud.com/sagecrowtheflock" class="qw-disableembedding qw_social" target="_blank" aria-label="SageCrow on Soundcloud" rel="noopener noreferrer"><i class="qt-socicon-soundcloud qt-socialicon"></i>
+				</a>
+			</li>
+					<li class="qt-social-linkicon">
+				<a href="https://instagram.com/sagecrowtheflock" class="qw-disableembedding qw_social" target="_blank" aria-label="SageCrow on Instagram" rel="noopener noreferrer"><i class="qt-socicon-instagram qt-socialicon"></i>
+				</a>
+			</li>
+					<li class="qt-social-linkicon">
+				<a href="https://www.facebook.com/sagecrowmusic" class="qw-disableembedding qw_social" target="_blank" aria-label="SageCrow on Facebook" rel="noopener noreferrer"><i class="qt-socicon-facebook qt-socialicon"></i>
+				</a>
+			</li>
+								    </ul>
+						</div>
+						<div class="col s12 m12 l6">
+						    <h5 class="qt-copyright-text">Website brought to you by <a href="https://michaelkaymedia.com/">Michael Kay Media</a></h5>
+							<ul class="qt-menu-footer qt-small">
+								<li id="menu-item-1354" class="menu-item menu-item-type-custom menu-item-object-custom current-menu-item current_page_item menu-item-home menu-item-1354"><a href="#home" aria-current="page">Home</a></li>
+<li id="menu-item-933" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-933"><a href="/privacy/">Privacy Policy</a></li>
+							</ul>
+						</div>
+		    		</div>
+		    	</div>
+		    </div>
+		</div>
+	</div>
+
+	<dialog id="site-dialog" aria-labelledby="dialog-title"><button class="dialog-close" type="button" aria-label="Close dialog">×</button><h2 id="dialog-title"></h2><div id="dialog-content"></div></dialog><script src="/site.js" defer></script></body></html>
